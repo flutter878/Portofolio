@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nama Anda - Front-End Developer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Nama Anda</a>
+            <nav class="nav-links">
+                <a href="#about">Tentang</a>
+                <a href="#projects">Proyek</a>
+                <a href="#contact">Kontak</a>
+            </nav>
+            <button class="theme-toggle" aria-label="Toggle theme">
+                <svg class="sun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/>
+                    <g stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="M4.93 4.93l1.41 1.41"/>
+                        <path d="M17.66 17.66l1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="M4.93 19.07l1.41-1.41"/>
+                        <path d="M17.66 6.34l1.41-1.41"/>
+                    </g>
+                </svg>
+                <svg class="moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                </svg>
+                <span class="sr-only">Toggle theme</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="container">
+                <h1>Nama Lengkap Anda</h1>
+                <p class="subtitle">Front-End Developer & UI/UX Enthusiast</p>
+                <p class="description">Saya membuat antarmuka web yang modern, responsif, dan
+ramah pengguna.</p>
+                <a href="#projects" class="cta-button">Lihat Proyek Saya</a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container about-grid">
+                <div class="about-photo" aria-hidden="true">
+                    <!-- Placeholder photo box -->
+                </div>
+                <div class="about-content">
+                    <h2>Tentang Saya</h2>
+                    <p>
+                        Halo! Saya seorang pengembang web berfokus pada Front-End dengan pengalaman
+                        membangun antarmuka yang cepat, responsif, dan dapat diakses. Saya senang bekerja
+                        pada proyek yang menggabungkan estetika desain dan performa teknis.
+                    </p>
+                    <ul class="about-list">
+                        <li><strong>Lokasi:</strong> Jakarta, Indonesia</li>
+                        <li><strong>Email:</strong> <a href="mailto:nama@contoh.com">nama@contoh.com</a></li>
+                        <li><strong>Tersedia untuk:</strong> Freelance, Kontrak, Pekerjaan penuh waktu</li>
+                    </ul>
+                    <p><a class="cta-small" href="#contact">Hubungi saya</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills">
+            <div class="container">
+                <h2>Keahlian</h2>
+                <div class="skills-grid">
+                    <div class="skill-item"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h18v18H3V3z" fill="#E44D26"/><path d="M7.5 17.5L9 4h6l1.5 13.5L12 20l-4.5-2.5z" fill="#F16529"/></svg></span><strong>HTML</strong><span> • 5 tahun</span></div>
+                    <div class="skill-item"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="2" fill="#264DE4"/><path d="M7 17l1-1c2 1 5 1 7 0l1 1c-3 2-6 2-9 0z" fill="#2965F1"/></svg></span><strong>CSS / SCSS</strong><span> • 5 tahun</span></div>
+                    <div class="skill-item"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="2" fill="#F0DB4F"/><text x="7" y="16" font-family="monospace" font-size="10" fill="#323330">JS</text></svg></span><strong>JavaScript</strong><span> • 4 tahun</span></div>
+                    <div class="skill-item"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#61DAFB"/><path d="M12 6a6 6 0 100 12 6 6 0 000-12z" fill="#20232A" opacity="0.15"/></svg></span><strong>React</strong><span> • 3 tahun</span></div>
+                    <div class="skill-item"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="3" fill="#FFB86B"/></svg></span><strong>UI/UX</strong><span> • Prototyping</span></div>
+                    <div class="skill-item"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="3" fill="#8BC34A"/></svg></span><strong>Accessibility</strong><span> • A11y best practices</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects">
+            <div class="container">
+                <h2>Proyek</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>Website Bisnis Kopi</h3>
+                        <p>Situs pemasaran untuk kedai kopi lokal dengan sistem menu dinamis dan CMS ringan.</p>
+                        <div class="project-links">
+                            <a href="#">Live Demo</a>
+                            <a href="#">Kode GitHub</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>Aplikasi Todo PWA</h3>
+                        <p>Aplikasi manajemen tugas offline-first dengan sinkronisasi sederhana.</p>
+                        <div class="project-links">
+                            <a href="#">Live Demo</a>
+                            <a href="#">Kode GitHub</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>Dashboard Analitik</h3>
+                        <p>Dashboard interaktif untuk visualisasi metrik penjualan dan KPI.</p>
+                        <div class="project-links">
+                            <a href="#">Live Demo</a>
+                            <a href="#">Kode GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Hubungi Saya</h2>
+                <p>Mari terhubung! Anda bisa menemukan saya di platform berikut.</p>
+                <div class="social-links">
+                    <a href="mailto:nama@contoh.com" title="Kirim email">
+                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 4h20v16H2z" fill="#fff"/><path d="M3 5l9 7 9-7" stroke="#333" stroke-width="1" fill="none"/></svg>
+                        <span class="social-text">Email</span>
+                    </a>
+                    <a href="#" title="LinkedIn">
+                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="24" height="24" rx="2" fill="#0A66C2"/><path d="M6 9h3v9H6zM7.5 6a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM12 13.5v4.5h3v-4c0-2.5 3-2.7 3 0v4h3v-5.5c0-5-5.6-4.8-7-2.4V13.5H12z" fill="#fff"/></svg>
+                        <span class="social-text">LinkedIn</span>
+                    </a>
+                    <a href="#" title="GitHub">
+                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="24" height="24" rx="2" fill="#0D1117"/><path d="M12 2a10 10 0 00-3 19.5c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.3-3.5-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1 1.8.9 2.2 1.4.7 1.2 1.9.9 2.4.7.1-.6.4-1 .7-1.3-2.3-.3-4.7-1.1-4.7-5a3.9 3.9 0 01.9-2.7c-.1-.2-.4-1.3.1-2.8 0 0 .7-.2 2.8 1a9.6 9.6 0 015 0c2-.9 2.8-1 2.8-1 .5 1.5.2 2.6.1 2.8.6.8.9 1.9.9 2.7 0 3.9-2.4 4.6-4.7 5 .4.4.8 1.1.8 2.2v3.3c0 .3.2.6.7.5A10 10 0 0012 2z" fill="#fff"/></svg>
+                        <span class="social-text">GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Nama Anda. Dibuat dengan ❤️.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
