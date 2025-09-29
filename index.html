@@ -12,6 +12,12 @@
     <header class="navbar">
         <div class="container">
             <a href="#" class="logo">Nama Anda</a>
+            <div class="header-actions">
+                <select id="lang-select" aria-label="Pilih bahasa">
+                    <option value="id">ID</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
             <nav class="nav-links">
                 <a href="#about">Tentang</a>
                 <a href="#projects">Proyek</a>
@@ -89,7 +95,19 @@ ramah pengguna.</p>
         <section id="projects" class="projects">
             <div class="container">
                 <h2>Proyek</h2>
-                <div class="projects-grid">
+                <div class="projects-controls">
+                    <div class="project-filters">
+                        <button data-filter="all" class="filter-btn active">All</button>
+                        <button data-filter="web" class="filter-btn">Web</button>
+                        <button data-filter="pwa" class="filter-btn">PWA</button>
+                        <button data-filter="dashboard" class="filter-btn">Dashboard</button>
+                    </div>
+                    <div class="project-actions">
+                        <button id="print-resume" class="cta-small">Print Resume</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid" aria-live="polite">
                     <div class="project-card">
                         <h3>Website Bisnis Kopi</h3>
                         <p>Situs pemasaran untuk kedai kopi lokal dengan sistem menu dinamis dan CMS ringan.</p>
@@ -114,6 +132,44 @@ ramah pengguna.</p>
                             <a href="#">Kode GitHub</a>
                         </div>
                     </div>
+                    <div class="project-card" data-tags="web">
+                        <h3>Landing Page Startup</h3>
+                        <p>Landing page responsif untuk kampanye peluncuran produk.</p>
+                        <div class="project-links">
+                            <a href="#">Live Demo</a>
+                            <a href="#">Kode GitHub</a>
+                        </div>
+                    </div>
+                    <div class="project-card" data-tags="dashboard">
+                        <h3>Admin Panel</h3>
+                        <p>Panel admin untuk mengelola user dan laporan.</p>
+                        <div class="project-links">
+                            <a href="#">Live Demo</a>
+                            <a href="#">Kode GitHub</a>
+                        </div>
+                    </div>
+                    <div class="project-card" data-tags="pwa">
+                        <h3>Notes PWA</h3>
+                        <p>Catatan offline-first dengan sinkronisasi cloud sederhana.</p>
+                        <div class="project-links">
+                            <a href="#">Live Demo</a>
+                            <a href="#">Kode GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENTS / LOGO CAROUSEL -->
+        <section id="clients" class="clients">
+            <div class="container">
+                <h2>Klien & Mitra</h2>
+                <div class="clients-carousel" aria-hidden="false">
+                    <div class="client-item">Client A</div>
+                    <div class="client-item">Client B</div>
+                    <div class="client-item">Client C</div>
+                    <div class="client-item">Client D</div>
+                    <div class="client-item">Client E</div>
                 </div>
             </div>
         </section>
@@ -136,8 +192,28 @@ ramah pengguna.</p>
                         <span class="social-text">GitHub</span>
                     </a>
                 </div>
+
+                <form id="contact-form" class="contact-form" novalidate>
+                    <label for="name">Nama</label>
+                    <input id="name" name="name" type="text" required>
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required>
+
+                    <label for="message">Pesan</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+
+                    <button type="submit" class="cta-button">Kirim Pesan</button>
+                    <div id="form-status" aria-live="polite" class="form-status"></div>
+                </form>
             </div>
         </section>
+
+        <!-- LIGHTBOX / MODAL FOR PROJECT IMAGES -->
+        <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true" aria-modal="true">
+            <button class="lightbox-close" aria-label="Tutup">×</button>
+            <div class="lightbox-content" role="document"></div>
+        </div>
     </main>
 
     <footer class="footer">
