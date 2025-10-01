@@ -97,6 +97,10 @@ a:hover { opacity: 0.8; }
 .header-actions { display: flex; gap: 0.5rem; align-items: center; }
 #lang-select { padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); }
 
+/* Snow canvas overlay */
+#snow-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 3000; }
+.snow-on #snow-toggle { background: linear-gradient(90deg,#fff2,#e6f7ff); }
+
 /* Simple scroll animation helpers */
 .animate { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .animate.visible { opacity: 1; transform: translateY(0); }
@@ -149,3 +153,22 @@ a:hover { opacity: 0.8; }
 .moon { display: none; }
 .dark-mode .sun { display: none; }
 .dark-mode .moon { display: block; }
+
+/* Normalize svg appearance across the site */
+svg { display: inline-block; vertical-align: middle; }
+.icon { width: 20px; height: 20px; }
+.skill-icon svg { width: 48px; height: 48px; }
+.social-icon { width: 20px; height: 20px; }
+.theme-toggle .sun, .theme-toggle .moon { width: 22px; height: 22px; }
+
+/* Make social and theme icons follow current color (so they adapt to theme) */
+.social-icon, .theme-toggle svg { color: var(--heading-color); }
+/* Keep social icons' original fills (brand colors). Size their inner svg for consistency */
+.social-icon svg { width: 20px; height: 20px; display: block; }
+.social-icon path, .social-icon rect { vector-effect: non-scaling-stroke; }
+/* Theme toggle should use currentColor for strokes */
+.theme-toggle svg * { stroke: currentColor !important; }
+
+/* Focus styles for keyboard users */
+a:focus, button:focus, .filter-btn:focus { outline: 3px solid rgba(0,123,255,0.18); outline-offset: 2px; }
+.social-links a:focus { outline: 3px solid rgba(0,123,255,0.18); border-radius: 8px; }

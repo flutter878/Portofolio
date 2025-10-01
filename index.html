@@ -17,6 +17,7 @@
                     <option value="id">ID</option>
                     <option value="en">EN</option>
                 </select>
+                <button id="snow-toggle" class="cta-small" aria-pressed="false" title="Toggle snow">Snow ❄️</button>
             </div>
             <nav class="nav-links">
                 <a href="#about">Tentang</a>
@@ -24,7 +25,8 @@
                 <a href="#contact">Kontak</a>
             </nav>
             <button class="theme-toggle" aria-label="Toggle theme">
-                <svg class="sun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="sun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="false" aria-labelledby="sunTitle">
+                    <title id="sunTitle">Light theme</title>
                     <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/>
                     <g stroke="currentColor" stroke-width="1.5">
                         <path d="M12 2v2"/>
@@ -37,7 +39,8 @@
                         <path d="M17.66 6.34l1.41-1.41"/>
                     </g>
                 </svg>
-                <svg class="moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="false" aria-labelledby="moonTitle">
+                    <title id="moonTitle">Dark theme</title>
                     <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.5" fill="none"/>
                 </svg>
                 <span class="sr-only">Toggle theme</span>
@@ -179,16 +182,16 @@ ramah pengguna.</p>
                 <h2>Hubungi Saya</h2>
                 <p>Mari terhubung! Anda bisa menemukan saya di platform berikut.</p>
                 <div class="social-links">
-                    <a href="mailto:nama@contoh.com" title="Kirim email">
-                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 4h20v16H2z" fill="#fff"/><path d="M3 5l9 7 9-7" stroke="#333" stroke-width="1" fill="none"/></svg>
+                    <a href="mailto:nama@contoh.com" title="Kirim email" aria-label="Email">
+                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="emailTitle"><title id="emailTitle">Email</title><path d="M2 4h20v16H2z" fill="#fff"/><path d="M3 5l9 7 9-7" stroke="#333" stroke-width="1" fill="none"/></svg>
                         <span class="social-text">Email</span>
                     </a>
-                    <a href="#" title="LinkedIn">
-                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="24" height="24" rx="2" fill="#0A66C2"/><path d="M6 9h3v9H6zM7.5 6a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM12 13.5v4.5h3v-4c0-2.5 3-2.7 3 0v4h3v-5.5c0-5-5.6-4.8-7-2.4V13.5H12z" fill="#fff"/></svg>
+                    <a href="#" title="LinkedIn" aria-label="LinkedIn">
+                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="linkedinTitle"><title id="linkedinTitle">LinkedIn</title><rect width="24" height="24" rx="2" fill="#0A66C2"/><path d="M6 9h3v9H6zM7.5 6a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM12 13.5v4.5h3v-4c0-2.5 3-2.7 3 0v4h3v-5.5c0-5-5.6-4.8-7-2.4V13.5H12z" fill="#fff"/></svg>
                         <span class="social-text">LinkedIn</span>
                     </a>
-                    <a href="#" title="GitHub">
-                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="24" height="24" rx="2" fill="#0D1117"/><path d="M12 2a10 10 0 00-3 19.5c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.3-3.5-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1 1.8.9 2.2 1.4.7 1.2 1.9.9 2.4.7.1-.6.4-1 .7-1.3-2.3-.3-4.7-1.1-4.7-5a3.9 3.9 0 01.9-2.7c-.1-.2-.4-1.3.1-2.8 0 0 .7-.2 2.8 1a9.6 9.6 0 015 0c2-.9 2.8-1 2.8-1 .5 1.5.2 2.6.1 2.8.6.8.9 1.9.9 2.7 0 3.9-2.4 4.6-4.7 5 .4.4.8 1.1.8 2.2v3.3c0 .3.2.6.7.5A10 10 0 0012 2z" fill="#fff"/></svg>
+                    <a href="#" title="GitHub" aria-label="GitHub">
+                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="githubTitle"><title id="githubTitle">GitHub</title><rect width="24" height="24" rx="2" fill="#0D1117"/><path d="M12 2a10 10 0 00-3 19.5c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.3-3.5-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1 1.8.9 2.2 1.4.7 1.2 1.9.9 2.4.7.1-.6.4-1 .7-1.3-2.3-.3-4.7-1.1-4.7-5a3.9 3.9 0 01.9-2.7c-.1-.2-.4-1.3.1-2.8 0 0 .7-.2 2.8 1a9.6 9.6 0 015 0c2-.9 2.8-1 2.8-1 .5 1.5.2 2.6.1 2.8.6.8.9 1.9.9 2.7 0 3.9-2.4 4.6-4.7 5 .4.4.8 1.1.8 2.2v3.3c0 .3.2.6.7.5A10 10 0 0012 2z" fill="#fff"/></svg>
                         <span class="social-text">GitHub</span>
                     </a>
                 </div>

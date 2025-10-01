@@ -19,12 +19,15 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("dark-mode");
   }
   updateThemeIcons();
+  // set initial aria-pressed for accessibility
+  if (themeToggleButton) themeToggleButton.setAttribute('aria-pressed', document.body.classList.contains('dark-mode') ? 'true' : 'false');
 
   // Tambahkan event listener ke tombol toggle
   themeToggleButton.addEventListener("click", () => {
     // Toggle kelas .dark-mode pada body
     document.body.classList.toggle("dark-mode");
     updateThemeIcons();
+    if (themeToggleButton) themeToggleButton.setAttribute('aria-pressed', document.body.classList.contains('dark-mode') ? 'true' : 'false');
 
     // Simpan preferensi tema baru ke localStorage
     let theme = "light";
@@ -52,6 +55,103 @@ document.addEventListener("DOMContentLoaded", () => {
       window.scrollTo({ top: offsetPosition, behavior: "smooth" });
     });
   });
+
+  /* -------------------------
+       Snow effect (canvas)
+    ------------------------- */
+  const snowToggle = document.getElementById("snow-toggle");
+  const SNOW_KEY = "pref_snow_on";
+  let snowOn = localStorage.getItem(SNOW_KEY) === "true";
+
+  // create canvas element
+  const canvas = document.createElement("canvas");
+  canvas.id = "snow-canvas";
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  // snow particles
+  const flakes = [];
+  const MAX_FLAKES = 120;
+
+  function rand(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function createFlake() {
+    return {
+      x: rand(0, canvas.width),
+      y: rand(-canvas.height, 0),
+      r: rand(1, 4),
+      d: rand(0.5, 1.5),
+      vx: rand(-0.5, 0.5),
+      vy: rand(0.3, 1.2),
+    };
+  }
+
+  for (let i = 0; i < MAX_FLAKES; i++) flakes.push(createFlake());
+
+  let snowAnimId = null;
+
+  function drawSnow() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.beginPath();
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+    }
+    ctx.fill();
+
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.x += f.vx * f.d;
+      f.y += f.vy * f.d;
+      if (f.y > canvas.height + 5) {
+        flakes[i] = createFlake();
+        flakes[i].y = -5;
+      }
+    }
+    snowAnimId = requestAnimationFrame(drawSnow);
+  }
+
+  function startSnow() {
+    if (!snowAnimId) drawSnow();
+    document.body.classList.add("snow-on");
+    snowToggle.setAttribute("aria-pressed", "true");
+    localStorage.setItem(SNOW_KEY, "true");
+  }
+
+  function stopSnow() {
+    if (snowAnimId) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    document.body.classList.remove("snow-on");
+    snowToggle.setAttribute("aria-pressed", "false");
+    localStorage.setItem(SNOW_KEY, "false");
+  }
+
+  // attach toggle
+  if (snowToggle) {
+    snowToggle.addEventListener("click", () => {
+      snowOn = !snowOn;
+      if (snowOn) startSnow();
+      else stopSnow();
+    });
+  }
+
+  // initialize state
+  if (snowOn) startSnow();
+  else stopSnow();
 
   /* -------------------------
      Project filters
